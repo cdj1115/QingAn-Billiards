@@ -1,0 +1,368 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#041211">
+<meta name="color-scheme" content="dark">
+<meta name="description" content="有球你就来。青岸台球是 Windows 上的 3D 台球游戏。逛逛 11 间实机球房，和朋友同机对战，或从 18 节训练课开始练习。">
+<meta property="og:title" content="青岸台球 · 有球你就来">
+<meta property="og:description" content="11 间实机球房，18 节训练课。下载 Windows 便携版，开一局中式黑八。">
+<meta property="og:image" content="https://cdj1115.github.io/QingAn-Billiards/media/cover.jpg">
+<meta property="og:url" content="https://cdj1115.github.io/QingAn-Billiards/">
+<link rel="icon" type="image/png" href="media/mark.png">
+<title>青岸台球 · 有球你就来</title>
+<style>
+:root{
+  --bg:#061514;--ink:#f5f3e9;--muted:#abbfba;--line:#23403a;--gold:#edc689;--jade:#71dcbc;
+  background:var(--bg);color:var(--ink);font:16px/1.7 "Segoe UI","PingFang SC","Microsoft YaHei UI",sans-serif;
+  scroll-behavior:smooth
+}
+*{box-sizing:border-box}
+body,h1,h2,h3,p,ul,ol,figure,dl,dd{margin:0}
+body{background:linear-gradient(180deg,#030e0e,var(--bg) 29%,#051210 79%)}
+img{display:block;max-width:100%}
+a,button{color:inherit;font:inherit;text-decoration:none;cursor:pointer;touch-action:manipulation;-webkit-tap-highlight-color:transparent}
+button{border:0;background:none;padding:0}
+:focus-visible{outline:2px solid var(--jade);outline-offset:4px}
+a:hover,button:hover{color:var(--jade)}
+svg{display:inline-block;width:20px;height:20px;vertical-align:middle;fill:none;stroke:currentColor;stroke-width:1.7;stroke-linecap:round;stroke-linejoin:round;flex:none}
+.wrap{width:min(89%,1180px);margin-inline:auto}
+.row,.brand,nav,.actions,.cta,.arrow,.label,.control,dt,.counter,.header{display:flex;align-items:center}
+.row,.header{justify-content:space-between;gap:14px}
+.brand{gap:10px;font-size:18px;font-weight:700;white-space:nowrap;letter-spacing:.06em}
+.brand img{width:36px;height:36px}
+.brand small{display:none;color:var(--gold);font-size:12px;letter-spacing:.27em;font-weight:600}
+.header{height:72px;position:relative;z-index:1;border-bottom:1px solid #d9ecdb24}
+nav{gap:clamp(15px,4vw,38px);font-size:14px;font-weight:600}
+nav a{white-space:nowrap}
+nav .feedback{display:none}
+.hero{position:relative;isolation:isolate;padding-bottom:34px;background:linear-gradient(#041414 75%,#051413)}
+.poster{position:absolute;inset:0 0 auto;height:clamp(348px,99vw,492px);overflow:hidden;z-index:-1}
+.poster img{width:100%;height:100%;object-fit:cover;object-position:65% 50%}
+.poster:after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,#01100f99,transparent 24%,transparent 54%,#041414 100%)}
+.pitch{padding-top:clamp(175px,51vw,274px)}
+.label{gap:12px;color:var(--gold);font-size:12px;letter-spacing:.15em;font-weight:650}
+.label:before{content:"";height:2px;width:29px;background:var(--gold)}
+h1{font-size:clamp(43px,12vw,70px);line-height:1.16;letter-spacing:.025em;display:inline-block;transform:skewX(-8deg);font-weight:900;margin:15px 0;text-shadow:0 3px #14413a;-webkit-text-stroke:.025em currentColor}
+.lede{font-size:clamp(15px,3.5vw,18px);line-height:1.9;max-width:28em;color:#dfebe5;text-wrap:balance}
+.actions{margin-top:26px;gap:10px}
+.cta{justify-content:center;gap:8px;min-height:49px;padding:0 14px;border-radius:5px;font-size:15px;font-weight:650;border:1px solid #b7cec267}
+.download{background:linear-gradient(100deg,#ffdfa2,#e5b770);border:0;color:#0a1c18;box-shadow:0 6px 24px #0003}
+.download:hover{background:#ffe9bd;color:#101e1b}
+.watch{background:#03131173}
+.watch:hover{border-color:var(--jade)}
+.requirement{margin-top:14px;color:#b1c6bf;font-size:12px;letter-spacing:.03em}
+.requirement a{color:var(--gold);margin-left:8px;text-decoration:underline;text-underline-offset:4px}
+section{padding-block:44px;scroll-margin-top:8px}
+.section-title{margin-bottom:22px}
+h2{font-weight:700;font-size:clamp(25px,4vw,43px);line-height:1.32;letter-spacing:.01em;margin-top:9px}
+.control{gap:8px}
+.counter{font-size:14px;font-variant-numeric:tabular-nums;color:var(--muted);gap:6px;margin-right:6px;white-space:nowrap}
+.counter b{color:var(--gold);font-size:19px;font-weight:600}
+.arrow{justify-content:center;width:36px;height:36px;border-radius:50%;border:1px solid #46625b}
+.arrow:hover{border-color:var(--jade)}
+.arrow svg{width:16px}
+.frame{display:block;position:relative;background:#102725;overflow:hidden;border-radius:7px;aspect-ratio:5/3;touch-action:pan-y pinch-zoom;box-shadow:0 20px 64px #0003;cursor:zoom-in}
+.frame img{width:100%;height:100%;object-fit:cover}
+.magnify{position:absolute;right:12px;top:12px;background:#031718b3;color:white;display:grid;place-items:center;width:34px;height:34px;border-radius:50%}
+figcaption{margin-top:16px;line-height:1.6}
+figcaption h3{font-size:19px;letter-spacing:.035em}
+figcaption p{font-size:14px;color:var(--muted)}
+.rail{display:grid;grid-auto-flow:column;grid-auto-columns:max(92px,22vw);gap:12px;margin:18px -5px 0;overflow-x:auto;overscroll-behavior-inline:contain;scroll-snap-type:x proximity;scrollbar-width:thin;scrollbar-color:#3c6259 transparent;padding:5px 5px 13px}
+.room{display:block;scroll-snap-align:start;text-align:left;font-size:13px;color:var(--muted)}
+.room img{border-radius:4px;aspect-ratio:5/3;width:100%;height:auto;object-fit:cover;margin-bottom:7px;opacity:.74}
+.room[aria-pressed=true]{color:var(--gold);font-weight:600}
+.room[aria-pressed=true] img{outline:2px solid var(--gold);outline-offset:-2px;opacity:1}
+.room:hover img{opacity:1}
+.rail:empty{display:none}
+.game,.quick{display:grid;gap:28px;align-items:center;border-top:1px solid var(--line)}
+.game img{border-radius:7px;width:100%;height:auto}
+.game p,.steps p{font-size:15px;color:var(--muted);margin-top:14px}
+.game p strong{color:var(--ink);margin-right:9px}
+.steps ol{list-style:none;counter-reset:steps;padding:0}
+.steps li{counter-increment:steps;position:relative;padding-left:38px;margin-top:20px}
+.steps li:before{content:"0" counter(steps);position:absolute;left:0;top:2px;color:var(--jade);font:600 15px/1.6 "Segoe UI",sans-serif}
+.steps p{margin-top:4px}
+.steps a:not(.cta){color:var(--gold);text-decoration:underline;text-underline-offset:3px}
+.steps .cta{margin-top:26px;width:max-content}
+.steps b{color:var(--ink);white-space:nowrap}
+.keys{background:#0b211f;border-top:2px solid var(--gold);padding:22px 20px;border-radius:0 0 6px 6px}
+.keys h3{display:flex;justify-content:space-between;align-items:center;font-size:19px;margin-bottom:14px}
+.keys h3 span{font-size:12px;font-weight:500;color:var(--muted)}
+.keys dl>div{display:flex;align-items:center;justify-content:space-between;gap:8px;border-top:1px solid var(--line);padding:11px 0;font-size:14px}
+dt{gap:5px;flex:none}
+kbd{font:600 13px/1.6 "Segoe UI",sans-serif;border:1px solid #40615a;border-radius:4px;background:#102e2a;min-width:25px;padding:1px 5px;text-align:center;color:#c6eee1}
+dd{color:#c1d4ce;text-align:right}
+footer{padding:28px 0 44px;border-top:1px solid var(--line);color:var(--muted);font-size:13px}
+footer .row{flex-wrap:wrap;margin-bottom:16px;color:var(--ink);font-size:14px}
+footer a+a{margin-left:22px}
+footer p+p{margin-top:7px}
+footer strong{color:var(--ink)}
+dialog{padding:0;border:0;background:#010908;color:var(--ink);max-width:100%;max-height:100dvh;border-radius:7px}
+dialog::backdrop{background:#000c0eed;backdrop-filter:blur(7px)}
+body:has(dialog[open]){overflow:hidden}
+dialog video{display:block;aspect-ratio:9/16;width:min(96vw,54dvh);max-height:96dvh;background:black}
+dialog .close{position:absolute;right:12px;top:12px;display:grid;place-items:center;width:40px;height:40px;background:#061411cf;color:white;border-radius:50%;border:1px solid #ffffff50}
+#lightbox img{display:block;width:min(96vw,150dvh);max-height:90dvh;object-fit:contain}
+#lightbox .arrow{background:#061411cf;position:absolute;top:50%;transform:translateY(-50%)}
+#lightbox [data-step="-1"]{left:10px}
+#lightbox [data-step="1"]{right:10px}
+@media(max-width:389px){
+  .wrap{width:90%}
+  .cta{font-size:14px;padding-inline:11px;gap:6px}
+  .control{gap:5px}
+  .section-title{gap:6px}
+  .section-title .label{font-size:11px;letter-spacing:.05em;gap:7px}
+  .section-title .label:before{width:18px}
+  .counter{font-size:12px;gap:3px}
+  .arrow{width:32px;height:32px}
+  h2{font-size:22px}
+  .keys{padding:18px 14px}
+  .keys dl>div{font-size:13px}
+}
+@media(min-width:530px){
+  .brand small,nav .feedback{display:inline}
+  .pitch{padding-top:260px}
+  .cta{padding:0 24px}
+  .actions{gap:16px}
+  .rail{grid-auto-columns:120px}
+  figcaption{display:flex;align-items:center;gap:16px}
+  figcaption p{border-left:1px solid #56726a;padding-left:16px}
+}
+@media(min-width:760px){
+  .header{height:88px}
+  .brand{font-size:21px;gap:14px}
+  .brand img{width:42px;height:42px}
+  .hero{padding-bottom:0;min-height:clamp(540px,53vw,850px);background:#030e0e}
+  .poster{height:100%}
+  .poster img{object-position:43% 48%}
+  .poster:after{background:linear-gradient(0deg,#041312,transparent 18%),linear-gradient(90deg,#03111152,transparent 60%)}
+  .pitch{padding:clamp(96px,10vw,175px) 0 clamp(96px,10vw,155px)}
+  h1{font-size:clamp(57px,7.55vw,111px);margin:20px 0}
+  .label{font-size:13px}
+  .lede{font-size:clamp(16px,1.5vw,20px);max-width:min(42vw,445px)}
+  .actions{margin-top:34px}
+  .cta{font-size:16px;min-height:54px}
+  .requirement{font-size:13px}
+  section{padding-block:70px}
+  .section-title{margin-bottom:30px}
+  .control{gap:12px}
+  .counter{font-size:16px;margin-right:12px}
+  .counter b{font-size:24px}
+  .arrow{width:46px;height:46px}
+  .arrow svg{width:20px}
+  .rail{grid-auto-columns:max(92px,calc((100% - 120px)/11));gap:12px;margin-top:25px}
+  .frame{border-radius:9px}
+  .magnify{width:44px;height:44px;right:22px;top:22px}
+  figcaption{margin-top:20px}
+  figcaption h3{font-size:24px}
+  figcaption p{font-size:16px}
+  .game{grid-template-columns:1fr 1.33fr;gap:min(5vw,78px)}
+  .game h2{font-size:clamp(28px,3.2vw,40px)}
+  .game p{margin-top:20px}
+  .quick{grid-template-columns:1.16fr 1fr;gap:min(7vw,105px);align-items:start}
+  .keys{padding:26px 24px 16px}
+  footer{padding:34px 0 58px}
+}
+@media(min-width:1024px){
+  .cta{padding-inline:30px}
+  .keys{padding:32px 36px 20px}
+  .keys dl>div{padding:14px 0;font-size:15px}
+  .game p,.steps p{font-size:16px}
+  .steps li{margin-top:25px}
+}
+@media(prefers-reduced-motion:reduce){:root{scroll-behavior:auto}}
+</style>
+</head>
+<body>
+<svg aria-hidden="true" style="position:absolute;width:0;height:0">
+  <symbol id="download" viewBox="0 0 24 24"><path d="M12 3v12m-5-5 5 5 5-5M4 15v5h16v-5"/></symbol>
+  <symbol id="play" viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><path d="m10 8 6 4-6 4z"/></symbol>
+  <symbol id="prev" viewBox="0 0 24 24"><path d="m15 5-7 7 7 7"/></symbol>
+  <symbol id="next" viewBox="0 0 24 24"><path d="m9 5 7 7-7 7"/></symbol>
+  <symbol id="expand" viewBox="0 0 24 24"><path d="M3 9V3h6m6 0h6v6m0 6v6h-6M9 21H3v-6"/></symbol>
+  <symbol id="close" viewBox="0 0 24 24"><path d="M5 5l14 14M5 19 19 5"/></symbol>
+</svg>
+<header class="hero" id="top">
+  <div class="poster"><img src="media/cover.jpg" width="1640" height="922" fetchpriority="high" alt=""></div>
+  <div class="wrap">
+    <div class="header">
+      <a class="brand" href="#top"><img src="media/mark.png" width="180" height="180" alt="">青岸台球 <small>CHALK</small></a>
+      <nav aria-label="导航"><a href="#rooms">球房展厅</a><a href="#start">开始游戏</a><a href="https://github.com/cdj1115/QingAn-Billiards/issues" class="feedback">反馈问题</a></nav>
+    </div>
+    <div class="pitch">
+      <p class="label">青岸台球　/　CHALK BILLIARDS</p>
+      <h1>有球你就来</h1>
+      <p class="lede">在 Windows 上开一局 3D 台球。<br>一个人练走位，或和朋友同机打黑八。</p>
+      <div class="actions">
+        <a class="cta download" href="https://github.com/cdj1115/QingAn-Billiards/releases/download/v0.11.0/QingAn-Billiards-0.11.0-win-x64.zip"><svg><use href="#download"/></svg>下载便携版</a>
+        <a class="cta watch" id="watch" href="media/teaser.mp4" aria-haspopup="dialog"><svg><use href="#play"/></svg>看宣传片</a>
+      </div>
+      <p class="requirement">Windows 10 / 11 x64　·　v0.11.0 <a href="https://github.com/cdj1115/QingAn-Billiards/releases">所有版本</a></p>
+    </div>
+  </div>
+</header>
+<main class="wrap">
+  <section id="rooms" aria-labelledby="rooms-title">
+    <div class="row section-title">
+      <div><p class="label">11 间球房 · 实机画面</p><h2 id="rooms-title">今晚去哪儿打？</h2></div>
+      <div class="control">
+        <span class="counter"><b id="number">01</b> / 11</span>
+        <button class="arrow" data-step="-1" aria-label="上一间"><svg><use href="#prev"/></svg></button>
+        <button class="arrow" data-step="1" aria-label="下一间"><svg><use href="#next"/></svg></button>
+      </div>
+    </div>
+    <figure>
+      <a class="frame" href="media/room8.jpg" aria-label="放大查看实机画面" aria-haspopup="dialog">
+        <img id="shot" src="media/room8.jpg" alt="露天城市天台" width="1180" height="708">
+        <span class="magnify"><svg><use href="#expand"/></svg></span>
+      </a>
+      <figcaption aria-live="polite"><h3>露天城市天台</h3><p>暮色江湾 · 露台夜场</p></figcaption>
+    </figure>
+    <div class="rail" aria-label="切换球房"></div>
+  </section>
+  <section class="game" aria-labelledby="play-title">
+    <div>
+      <p class="label">上桌 · 练球与对战</p>
+      <h2 id="play-title">这一杆，怎么打？</h2>
+      <p><strong>自由练习</strong>换一张球桌，挑好台呢和球杆。开球、摆球、反复试打。</p>
+      <p><strong>训练学院</strong>18 节课，从直线球、走位练到跳球和扎杆。回看上一杆，比较白球走过的路线。</p>
+      <p><strong>同机对战</strong>叫上朋友，轮流上桌。中式黑八、美式九球、斯诺克都能离线玩。</p>
+    </div>
+    <img src="media/play.jpg" alt="天台球房的第一人称开球视角" loading="lazy" width="1180" height="708">
+  </section>
+  <section class="quick" id="start" aria-labelledby="start-title">
+    <div class="steps">
+      <p class="label">开局 · WINDOWS x64</p>
+      <h2 id="start-title">从下载到第一杆</h2>
+      <ol>
+        <li><b>下载游戏包</b><p>在<a href="https://github.com/cdj1115/QingAn-Billiards/releases/latest">最新发行版</a>中选择以 <b>win-x64.zip</b> 结尾的文件。GitHub 的 Source code 压缩包里只有展示页和素材。</p></li>
+        <li><b>解压后启动</b><p>使用 Windows 10 或 11 的 64 位系统，显卡需支持 OpenGL 3.3。完整解压，双击 <b>青岸台球.exe</b>，无需另装 .NET。</p></li>
+        <li><b>瞄准，蓄力，出杆</b><p>首页按空格进入练习，单击台面，左右移动鼠标瞄准。按住空格蓄力，松开击球。</p></li>
+      </ol>
+      <a class="cta download" href="https://github.com/cdj1115/QingAn-Billiards/releases/download/v0.11.0/QingAn-Billiards-0.11.0-win-x64.zip"><svg><use href="#download"/></svg>下载 Windows 便携版</a>
+    </div>
+    <div class="keys">
+      <h3>常用按键 <span>游戏内按 H 查看说明</span></h3>
+      <dl>
+        <div><dt><kbd>Tab</kbd><kbd>F3</kbd></dt><dd>玩法大厅 / 训练学院</dd></div>
+        <div><dt><kbd>L</kbd><kbd>E</kbd></dt><dd>球房灯光 / 器材室</dd></div>
+        <div><dt><kbd>A</kbd><kbd>D</kbd></dt><dd>选房时切换上一间 / 下一间</dd></div>
+        <div><dt><kbd>T</kbd><kbd>Enter</kbd></dt><dd>选房时漫游 / 保存</dd></div>
+        <div><dt><kbd>V</kbd><kbd>U</kbd><kbd>R</kbd></dt><dd>俯视 / 撤销 / 重摆</dd></div>
+        <div><dt><kbd>F2</kbd><kbd>H</kbd></dt><dd>游戏设置 / 操作说明</dd></div>
+      </dl>
+    </div>
+  </section>
+</main>
+<footer class="wrap">
+  <div class="row"><strong>青岸台球　·　CHALK</strong><div><a href="https://github.com/cdj1115/QingAn-Billiards/releases">版本记录</a><a href="https://github.com/cdj1115/QingAn-Billiards/issues">反馈问题</a></div></div>
+  <p>单机练习与同机对战可以离线游玩。好友房与排位需要自行配置服务，当前未提供公共匹配服务器。</p>
+  <p>仓库提供游戏发行包和展示素材。游戏源码未公开，游戏及美术未以开源许可发布。第三方组件的许可和声明见游戏包内的 Licenses 目录。器材名称和场景设计不代表品牌赞助或授权。</p>
+</footer>
+<dialog id="movie" aria-label="青岸台球宣传片">
+  <video src="media/teaser.mp4" controls playsinline preload="none" aria-label="青岸台球宣传片"></video>
+  <button class="close" aria-label="关闭宣传片"><svg><use href="#close"/></svg></button>
+</dialog>
+<dialog id="lightbox" aria-label="球房实机画面">
+  <img alt="">
+  <button class="arrow" data-step="-1" aria-label="上一间"><svg><use href="#prev"/></svg></button>
+  <button class="arrow" data-step="1" aria-label="下一间"><svg><use href="#next"/></svg></button>
+  <button class="close" aria-label="关闭大图"><svg><use href="#close"/></svg></button>
+</dialog>
+<script>
+const rooms=[
+ [8,'露天城市天台','天台','暮色江湾 · 露台夜场'],
+ [10,'海景球房','海景','晴日海湾 · 白帆与落地窗'],
+ [4,'街边老式台球厅','老街球社','绿墙与风扇 · 老街的午后'],
+ [5,'高端中式黑八俱乐部','揽月堂','中式格栅 · 朱红与乌金'],
+ [6,'私人别墅台球室','私人别墅','江南庭院 · 临水观荷'],
+ [7,'职业比赛体育馆','体育馆','青岸杯 · 环形看台'],
+ [9,'复古英式斯诺克俱乐部','英式球房','胡桃木 · 黄铜与彩窗'],
+ [0,'私人球房','私人球房','黄铜壁灯 · 墨绿软包'],
+ [1,'职业赛事厅','赛事厅','环场座席 · 蓝色赛道'],
+ [2,'豪华包厢','豪华包厢','木饰面 · 暖色吧台'],
+ [3,'现代电竞球房','电竞球房','冷光壁板 · 蓝紫灯带']
+];
+const $=query=>document.querySelector(query);
+const frame=$('.frame'),rail=$('.rail'),lightbox=$('#lightbox'),movie=$('#movie'),video=$('video');
+const photo=id=>'media/room'+id+'.jpg';
+let active=0;
+const buttons=rooms.map(([id,name,short],index)=>{
+  const b=document.createElement('button');
+  b.type='button';
+  b.className='room';
+  b.setAttribute('aria-label',name);
+  b.setAttribute('aria-pressed',index===active);
+  b.innerHTML='<img src="'+photo(id)+'" alt="" loading="lazy" width="118" height="71">'+short;
+  b.onclick=()=>show(index);
+  rail.append(b);
+  return b;
+});
+function show(n){
+  active=(n+rooms.length)%rooms.length;
+  const [id,name,short,note]=rooms[active];
+  const src=photo(id);
+  frame.href=src;
+  $('#shot').src=src;
+  $('#shot').alt=name;
+  if(lightbox.open)openImage();
+  $('#number').textContent=String(active+1).padStart(2,'0');
+  $('figcaption h3').textContent=name;
+  $('figcaption p').textContent=note;
+  buttons.forEach((b,i)=>b.setAttribute('aria-pressed',i===active));
+  const railBounds=rail.getBoundingClientRect(),target=buttons[active].getBoundingClientRect();
+  if(target.left<railBounds.left||target.right>railBounds.right)
+    rail.scrollLeft+=(target.left+target.right-railBounds.left-railBounds.right)/2;
+}
+function openImage(){
+  $('#lightbox img').src=frame.href;
+  $('#lightbox img').alt=rooms[active][1];
+}
+for(const b of document.querySelectorAll('[data-step]'))b.onclick=()=>show(active+Number(b.dataset.step));
+document.addEventListener('keydown',event=>{
+  if(movie.open||event.metaKey||event.ctrlKey||event.altKey)return;
+  if(event.key!=='ArrowLeft'&&event.key!=='ArrowRight')return;
+  const bounds=$('#rooms').getBoundingClientRect();
+  if(!lightbox.open&&(bounds.bottom<0||bounds.top>innerHeight))return;
+  event.preventDefault();
+  show(active+(event.key==='ArrowRight'?1:-1));
+});
+for(const item of [frame,$('#lightbox img')]){
+  let swipe=null;
+  item.addEventListener('touchstart',e=>{swipe=e.touches.length===1?e.touches[0]:null},{passive:true});
+  item.addEventListener('touchcancel',()=>{swipe=null},{passive:true});
+  item.addEventListener('touchend',e=>{
+    if(!swipe)return;
+    const dx=e.changedTouches[0].clientX-swipe.clientX,dy=e.changedTouches[0].clientY-swipe.clientY;
+    swipe=null;
+    if(Math.abs(dx)>40&&Math.abs(dx)>Math.abs(dy)*1.5){
+      if(e.cancelable)e.preventDefault();
+      show(active+(dx<0?1:-1));
+    }else if(item===frame&&e.cancelable&&lightbox.showModal&&Math.hypot(dx,dy)<10){
+      e.preventDefault();
+      frame.click();
+    }
+  },{passive:false});
+}
+frame.onclick=event=>{
+  if(!lightbox.showModal||event.metaKey||event.ctrlKey)return;
+  event.preventDefault();
+  openImage();
+  lightbox.showModal();
+};
+$('#watch').onclick=event=>{
+  if(!movie.showModal||event.metaKey||event.ctrlKey)return;
+  event.preventDefault();
+  movie.showModal();
+  video.play().catch(()=>{});
+};
+movie.onclose=()=>video.pause();
+for(const dialog of [movie,lightbox]){
+  dialog.querySelector('.close').onclick=()=>dialog.close();
+  dialog.onclick=e=>{if(e.target===dialog)dialog.close()};
+}
+</script>
+</body>
+</html>

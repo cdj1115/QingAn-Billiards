@@ -4,6 +4,8 @@
 
 [**下载 0.11.0 便携版 · Windows x64**](https://github.com/cdj1115/QingAn-Billiards/releases/download/v0.11.0/QingAn-Billiards-0.11.0-win-x64.zip)　·　[进入球房展厅](https://cdj1115.github.io/QingAn-Billiards/)　·　[所有版本](https://github.com/cdj1115/QingAn-Billiards/releases)　·　[反馈问题](https://github.com/cdj1115/QingAn-Billiards/issues)
 
+[观看 24 秒竖屏宣传片](https://cdj1115.github.io/QingAn-Billiards/media/teaser.mp4)　·　[下载宣传片](https://raw.githubusercontent.com/cdj1115/QingAn-Billiards/main/media/teaser.mp4)
+
 ![青岸台球 · 天台开球实机画面](media/play.jpg)
 
 ## 今晚去哪儿打？
